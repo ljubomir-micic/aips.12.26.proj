@@ -1,0 +1,17 @@
+Projekat
+Funkcionalna specifikacija projekta
+
+
+Implementiran projekat treba da ima sledeće funkcionalnosti:
+1. Snimanje objekata iz domena aplikacije (crteža, poruka, poteza u igri, događaja, slika, fotografija,...) u bazu podataka (relacioni ili neki drugi tip) korišćenjem nekog objektnog mapera (ORM ili nekog drugog)
+2. Podrška za istovremeni rad vise klijenata na jednom "dokumentu" (crtežu, partiji igre, mapi, dizajnu, whiteboard-u, itd.). Ukoliko domen to omogućava implementirati potpuno konkurentan rad (svaki od korisnika može da menja "dokument" u bilo kom trenutku). Minimalno implementirati scenario pesimističkog zaključavanja, prvi korisnik koji je otvorio "dokument" može da unosi izmene, a svi ostali (obavezno podržati više) mogu u realnom vremenu da dobijaju i prate izmene, a ukoliko prvi korisnik (onaj koji unosi izmene) zatvori dokument, prvi sledeći korisnik koji je imao read-only pogled dobija read-write privilegiju.
+3. Implementirati komunikaciju između klijenata korišćenjem neke message-passing biblioteke (jeromq/zeromq) ili message broker-a (RabbitMQ, NATS, Kafka, Mosquitto,...). Obezbediti modul koji izmene u dokumentu perzistira (stavka 1).
+4. Omogućiti istovremeni rad na više "dokumenata" većeg broja disjunktnih grupa korisnika.
+5. Omogućiti adekvatnu vizuelizaciju većeg broja različitih elemenata iz modela podataka pri čemu je moguće svaki od elemenata različito vizualizirati u zavisnosti od uloge korisnika.
+6. Uvesti različita ograničenja prilikom dodavanja novih i izmene postojećih elemenata u model podataka (npr. ograničiti koje elemente je moguće dodati ili izmeniti u zavisnosti od stanja u kome se nalazi model).
+7.  Prilikom implementacija na odgovarajućim mestima iskoristiti barem 3 različita projektna obrasca. Potrebno je ove obrasce implementirati u domenskoj logici aplikacije što ne uključuje obrasce koje implementiraju korišćene biblioteke (npr. GUI biblioteke i MVC obrazac)
+
+Projekat se predaje (pre odbrane) postavljanjem na github repozitorijumu sledećih stavki:
+1. Izvorni kod projekta
+2. Baza podataka
+3. Dokument u kome su objašnjeni i ilustrovani adekvatnim UML dijagramima primenjeni projektni obrasci. Potrebno je objasniti zašto je konkretan obrazac primenjen u odgovarajućem delu projekta.
